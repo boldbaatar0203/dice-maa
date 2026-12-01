@@ -1,0 +1,15 @@
+node_modules/
+.env
+.env.*
+# render intermediates
+*.wav
+*_silent.mp4
+*/out/still_*.png
+*/out/v2_*.png
+*/out/v3_*.png
+*/out/*check*.png
+*/out/fix.png
+*/out/retime.png
+*/out/meta.json
+*/out/build.log
+*/audio/filter*.txt

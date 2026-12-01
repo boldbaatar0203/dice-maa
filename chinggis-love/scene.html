@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+const W = 1920, H = 1080, cv = document.getElementById('c'), g = cv.getContext('2d');
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+const SERIF = '"FreeSerif","Caladea",serif', SANS = '"Inter","DejaVu Sans",sans-serif';
+let seed = 1; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const STARS = Array.from({ length: 320 }, () => [rnd() * W, rnd() * H * 0.7, rnd() * 1.6 + 0.3, rnd() * 6.28]);
+
+// ---------- scenery ----------
+function sky(stops) { const gr = g.createLinearGradient(0, 0, 0, H); stops.forEach(([o, c]) => gr.addColorStop(o, c)); g.fillStyle = gr; g.fillRect(0, 0, W, H); }
+function stars(t, a) { if (a <= 0) return; for (const [x, y, r, p] of STARS) { g.globalAlpha = a * (0.5 + 0.5 * Math.sin(t * 2 + p)); g.fillStyle = '#fff6e0'; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); } g.globalAlpha = 1; }
+function orb(x, y, r, col, glow) { const gr = g.createRadialGradient(x, y, 0, x, y, r * 5); gr.addColorStop(0, glow); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(x - r * 5, y - r * 5, r * 10, r * 10); g.fillStyle = col; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); }
+function hills(base, amp, col, k, off) { g.fillStyle = col; g.beginPath(); g.moveTo(0, H); for (let x = 0; x <= W; x += 8) { const y = base - amp * (0.55 * Math.sin(x * 0.0021 * k + off) + 0.3 * Math.sin(x * 0.0057 * k + off * 2.3) + 0.15 * Math.sin(x * 0.013 * k + off)); g.lineTo(x, y); } g.lineTo(W, H); g.fill(); }
+function grass(t, base, col) { g.strokeStyle = col; g.lineWidth = 2; seed = 99; for (let i = 0; i < 260; i++) { const x = rnd() * W, y = base + rnd() * (H - base), h = 10 + rnd() * 22, sw = Math.sin(t * 1.5 + x * 0.01) * 5; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + sw * 0.5, y - h * 0.6, x + sw, y - h); g.stroke(); } }
+function ger(x, y, s, col, lit, t) {
+  g.fillStyle = col; g.beginPath(); g.moveTo(x - 70 * s, y); g.lineTo(x - 70 * s, y - 55 * s); g.quadraticCurveTo(x - 40 * s, y - 95 * s, x, y - 100 * s); g.quadraticCurveTo(x + 40 * s, y - 95 * s, x + 70 * s, y - 55 * s); g.lineTo(x + 70 * s, y); g.fill();
+  if (lit) { const f = 0.85 + 0.15 * Math.sin(t * 9 + x); g.fillStyle = `rgba(255,${170 + 40 * f | 0},80,${f})`; g.fillRect(x - 13 * s, y - 42 * s, 26 * s, 42 * s); const gr = g.createRadialGradient(x, y - 20 * s, 0, x, y - 20 * s, 90 * s); gr.addColorStop(0, `rgba(255,170,80,${0.35 * f})`); gr.addColorStop(1, 'rgba(255,170,80,0)'); g.fillStyle = gr; g.fillRect(x - 90 * s, y - 110 * s, 180 * s, 180 * s); }
+  if (t !== undefined) { g.strokeStyle = 'rgba(220,210,230,0.18)'; g.lineWidth = 6 * s; g.beginPath(); for (let i = 0; i < 20; i++) { const yy = y - 100 * s - i * 9 * s, xx = x + Math.sin(i * 0.5 - t * 1.6) * 10 * s + i * 2 * s; i ? g.lineTo(xx, yy) : g.moveTo(xx, yy); } g.stroke(); }
+}
+// person silhouette: kind 'man' | 'woman' (boqta headdress) | 'girl' | 'boy'
+function person(x, y, s, col, kind = 'man', lean = 0) {
+  g.save(); g.translate(x, y); g.rotate(lean); g.fillStyle = col;
+  const h = (kind === 'girl' || kind === 'boy') ? 0.65 : 1;
+  g.scale(s * h, s * h);
+  g.beginPath(); g.moveTo(-26, 0); g.lineTo(-17, -95); g.quadraticCurveTo(0, -112, 17, -95); g.lineTo(26, 0); g.fill(); // deel
+  g.beginPath(); g.arc(0, -118, 15, 0, 7); g.fill(); // head
+  if (kind === 'man' || kind === 'boy') { g.beginPath(); g.moveTo(-19, -124); g.quadraticCurveTo(0, -158, 19, -124); g.fill(); g.fillRect(-21, -127, 42, 6); }
+  if (kind === 'woman') { g.beginPath(); g.moveTo(-9, -128); g.lineTo(-13, -190); g.lineTo(13, -190); g.lineTo(9, -128); g.fill(); g.beginPath(); g.ellipse(0, -194, 17, 6, 0, 0, 7); g.fill(); g.beginPath(); g.moveTo(4, -198); g.quadraticCurveTo(18, -232, 30, -240); g.lineTo(9, -197); g.fill(); }
+  if (kind === 'girl') { g.lineWidth = 5; g.strokeStyle = col; g.beginPath(); g.moveTo(-12, -112); g.quadraticCurveTo(-20, -90, -16, -70); g.moveTo(12, -112); g.quadraticCurveTo(20, -90, 16, -70); g.stroke(); }
+  g.restore();
+}
+// horse (+ optional rider), facing right; dir -1 flips
+function horse(x, y, s, col, phase, rider, dir = 1, run = 1) {
+  g.save(); g.translate(x, y); g.scale(s * dir, s); g.fillStyle = col; g.strokeStyle = col; g.lineCap = 'round';
+  const b = Math.sin(phase) * 4 * run; g.translate(0, -b);
+  const leg = (lx, a, len = 62) => { g.lineWidth = 9; g.beginPath(); g.moveTo(lx, -70); const kx = lx + Math.sin(a) * 22, ky = -70 + len * 0.5; g.lineTo(kx, ky); g.lineTo(kx + Math.sin(a * 1.4 - 0.4) * 18, ky + len * 0.5 + b); g.stroke(); };
+  leg(-45, Math.sin(phase) * 0.9 * run); leg(-35, Math.sin(phase + 0.6) * 0.9 * run); leg(40, Math.sin(phase + 3.1) * 0.9 * run); leg(50, Math.sin(phase + 3.7) * 0.9 * run);
+  g.beginPath(); g.ellipse(0, -90, 66, 27, 0, 0, 7); g.fill(); // body
+  g.beginPath(); g.moveTo(40, -110); g.lineTo(78, -158); g.lineTo(96, -150); g.lineTo(70, -90); g.fill(); // neck
+  g.beginPath(); g.ellipse(98, -142, 28, 12, 0.55, 0, 7); g.fill(); // head
+  g.beginPath(); g.moveTo(80, -160); g.lineTo(84, -176); g.lineTo(90, -158); g.fill(); // ear
+  g.lineWidth = 7; g.beginPath(); g.moveTo(-62, -100); g.quadraticCurveTo(-92, -90 + Math.sin(phase) * 8, -96, -52); g.stroke(); // tail
+  g.lineWidth = 5; g.beginPath(); g.moveTo(44, -122); g.quadraticCurveTo(60, -128 + Math.sin(phase) * 6, 76, -160); g.stroke(); // mane
+  if (rider) { g.beginPath(); g.moveTo(-14, -112); g.lineTo(-4, -170); g.lineTo(18, -170); g.lineTo(20, -112); g.fill(); g.beginPath(); g.arc(8, -186, 13, 0, 7); g.fill(); g.beginPath(); g.moveTo(-8, -190); g.quadraticCurveTo(8, -220, 24, -190); g.fill(); g.lineWidth = 6; g.beginPath(); g.moveTo(12, -150); g.lineTo(60, -136); g.stroke(); if (rider === 'banner') { g.lineWidth = 4; g.beginPath(); g.moveTo(-8, -110); g.lineTo(-20, -290); g.stroke(); g.beginPath(); g.moveTo(-20, -290); g.quadraticCurveTo(-60, -280 + Math.sin(phase) * 8, -90, -270); g.lineTo(-20, -260); g.fill(); } }
+  g.restore();
+}
+function falcon(x, y, s, col, flap) { g.save(); g.translate(x, y); g.scale(s, s); g.fillStyle = col; const w = Math.sin(flap) * 40; g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(-60, -30 - w, -140, -10 - w * 1.6); g.quadraticCurveTo(-70, 10, -20, 18); g.lineTo(-10, 50); g.lineTo(10, 50); g.lineTo(20, 18); g.quadraticCurveTo(70, 10, 140, -10 - w * 1.6); g.quadraticCurveTo(60, -30 - w, 0, 0); g.fill(); g.beginPath(); g.arc(0, -6, 14, 0, 7); g.fill(); g.restore(); }
+
+// ---------- text ----------
+function caption(t, dur, { kicker, title, mn, body, year }, align = 'left') {
+  const a = clamp((t - 0.5) / 0.9) * clamp((dur - t - 0.2) / 0.7);
+  const x = align === 'left' ? 120 : W / 2; g.textAlign = align; g.textBaseline = 'alphabetic';
+  if (align === 'left') { const sg = g.createLinearGradient(0, 0, 1150, 0); sg.addColorStop(0, `rgba(10,4,6,${0.55 * a})`); sg.addColorStop(0.75, `rgba(10,4,6,${0.3 * a})`); sg.addColorStop(1, 'rgba(10,4,6,0)');
+    g.save(); g.filter = 'blur(50px)'; g.fillStyle = sg; g.fillRect(-100, 80, 1200, 520); g.restore(); }
+  g.save(); g.shadowColor = 'rgba(0,0,0,0.6)'; g.shadowBlur = 18;
+  const rise = (1 - ease(clamp((t - 0.5) / 1.1))) * 24;
+  g.globalAlpha = a;
+  if (kicker) { g.font = `600 26px ${SANS}`; g.fillStyle = '#e9b866'; g.fillText(kicker.toUpperCase().split('').join(' '), x, 150 + rise); }
+  g.font = `bold 84px ${SERIF}`; g.fillStyle = '#fff4dd'; g.fillText(title, x, 240 + rise);
+  if (mn) { g.font = `italic 40px ${SERIF}`; g.fillStyle = '#e9c98f'; g.fillText(mn, x, 296 + rise); }
+  if (body) { const b2 = clamp((t - 1.3) / 0.9) * clamp((dur - t - 0.2) / 0.7); g.globalAlpha = b2; g.font = `400 34px ${SANS}`; g.fillStyle = '#f3ead8'; wrap(body, x, 368 + rise, 820, 48, align); }
+  if (year) { g.globalAlpha = a * 0.85; g.font = `500 28px ${SANS}`; g.fillStyle = '#e9b866'; g.textAlign = 'right'; g.fillText(year, W - 110, H - 80); }
+  g.restore(); g.globalAlpha = 1;
+}
+function wrap(txt, x, y, mw, lh, align) { const words = txt.split(' '); let line = ''; for (const w of words) { const test = line ? line + ' ' + w : w; if (g.measureText(test).width > mw && line) { g.fillText(line, x, y); y += lh; line = w; } else line = test; } g.fillText(line, x, y); }
+function vignette() { const gr = g.createRadialGradient(W / 2, H / 2, H * 0.35, W / 2, H / 2, H * 1.0); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(0,0,0,0.6)'); g.fillStyle = gr; g.fillRect(0, 0, W, H); }
+
+// ---------- scenes ----------
+const SC = [];
+SC.push({ d: 7, f(t, d) { // Title
+  sky([[0, '#120a22'], [0.55, '#4a1d3a'], [0.75, '#c2573a'], [1, '#2a0f18']]); stars(t, 0.6);
+  orb(W / 2, 760 - t * 8, 70, '#ffd9a0', 'rgba(255,170,90,0.35)');
+  hills(800, 70, '#3a1628', 1, 1); hills(860, 50, '#24101c', 1.4, 4); hills(930, 40, '#140812', 2, 2);
+  horse(lerp(-200, 760, ease(clamp(t / 5.5))), 935, 1.15, '#0b0409', t * 6, 'banner', 1, 1 - ease(clamp((t - 4) / 1.5)) * 0.8);
+  const a = clamp((t - 1) / 1.2) * clamp((d - t) / 0.8); g.globalAlpha = a; g.textAlign = 'center';
+  g.shadowColor = 'rgba(0,0,0,.7)'; g.shadowBlur = 24;
+  g.font = `600 28px ${SANS}`; g.fillStyle = '#e9b866'; g.fillText('THE  WIVES  OF  TEMÜJIN', W / 2, 250);
+  g.font = `bold 118px ${SERIF}`; g.fillStyle = '#fff4dd'; g.fillText('The Loves of Chinggis Khaan', W / 2, 380);
+  g.font = `italic 54px ${SERIF}`; g.fillStyle = '#e9c98f'; g.fillText('Чингис хааны хайрын түүх', W / 2, 455);
+  g.shadowBlur = 0; g.globalAlpha = 1;
+}});
+SC.push({ d: 9, f(t, d) { // Betrothal + dream
+  sky([[0, '#f7d9a8'], [0.5, '#e9a86a'], [0.7, '#b86a4a'], [1, '#5a2e2a']]);
+  orb(1500, 300, 55, '#fff3d6', 'rgba(255,240,200,0.4)'); orb(1700, 230, 26, '#f3f0ff', 'rgba(220,220,255,0.35)');
+  const fp = ease(clamp(t / 6)); falcon(lerp(1950, 1600, fp), lerp(420, 300, fp), 0.9, '#3a1d18', t * 7);
+  hills(760, 60, '#9a5240', 1, 3); hills(820, 40, '#6a3328', 1.5, 1); hills(880, 30, '#3a1a18', 2, 6);
+  ger(1150, 880, 1.4, '#2a1412', true, t); ger(1420, 900, 1.0, '#2a1412', false);
+  person(880, 900, 1.4, '#1c0c0a', 'man'); person(1010, 900, 1.4, '#1c0c0a', 'man');
+  person(930, 905, 1.4, '#1c0c0a', 'boy'); person(985, 905, 1.4, '#1c0c0a', 'girl');
+  grass(t, 900, 'rgba(40,18,14,0.7)');
+  caption(t, d, { kicker: 'Börte · I — The betrothal', title: 'Börte', mn: 'Бөртэ', year: 'c. 1171',
+    body: 'Temüjin was nine when his father brought him to the Onggirat. Börte’s father, Dei Sechen, said he had dreamed of a white falcon carrying the sun and the moon to his hand, and he gave his daughter’s hand to the boy.' });
+}});
+SC.push({ d: 7, f(t, d) { // Raid
+  sky([[0, '#080610'], [0.6, '#2a0c12'], [0.82, '#7a1e14'], [1, '#1a0608']]); stars(t, 0.4);
+  hills(800, 50, '#2a0a0e', 1, 2); hills(870, 40, '#14060a', 1.6, 5);
+  for (let i = 0; i < 6; i++) horse(lerp(W + 200 + i * 170, -400 + i * 170, clamp(t / 6.5)), 960 + (i % 2) * 30, 1.0 - (i % 2) * 0.12, '#050204', t * 9 + i, i === 2 ? 'banner' : true, -1);
+  ger(1500, 920, 1.2, '#0a0406', false);
+  caption(t, d, { kicker: 'Börte · II — The raid', title: 'Taken by the Merkit', mn: 'Мэргэдийн дайралт', year: 'c. 1180',
+    body: 'Soon after their marriage, Merkit riders struck the camp before dawn. Temüjin escaped into the mountains of Burkhan Khaldun. Börte was taken.' });
+}});
+SC.push({ d: 9, f(t, d) { // Reunion
+  sky([[0, '#060a1e'], [0.6, '#16244a'], [1, '#0a1022']]); stars(t, 0.9);
+  orb(1380, 260, 70, '#eef0ff', 'rgba(170,190,255,0.30)');
+  hills(800, 60, '#121a34', 1, 4); hills(870, 40, '#0b1126', 1.5, 2);
+  const p = ease(clamp((t - 0.5) / 5));
+  horse(lerp(1900, 1340, p), 930, 1.1, '#03050c', t * 8 * (1 - p) + p * 3, true, -1, 1 - p);
+  person(lerp(820, 1170, ease(clamp((t - 2.5) / 3.5))), 930, 1.3, '#03050c', 'woman', -0.08 * (1 - clamp((t - 6) / 1)));
+  grass(t, 930, 'rgba(5,8,20,0.8)');
+  caption(t, d, { kicker: 'Börte · III — The rescue', title: '“Börte! Börte!”', mn: 'Сарны гэрэлд', year: 'c. 1181',
+    body: 'With Toghrul Khan and his anda Jamukha, Temüjin rode against the Merkit. In the moonlit rout he called her name. Börte knew his voice, ran from the carts, and caught the reins of his horse.' });
+}});
+SC.push({ d: 8, f(t, d) { // Counsel
+  sky([[0, '#f2c27a'], [0.55, '#d9874f'], [1, '#5a2a1e']]);
+  orb(1650, 560, 80, '#fff0c8', 'rgba(255,220,150,0.4)');
+  hills(780, 50, '#a35a3c', 1, 5); hills(860, 30, '#5e2e22', 2, 3);
+  ger(1500, 900, 1.6, '#2a120e', true, t);
+  person(1150, 910, 1.5, '#1e0c0a', 'man'); person(1260, 910, 1.5, '#1e0c0a', 'woman');
+  ['boy', 'boy', 'boy', 'boy'].forEach((k, i) => person(800 + i * 72, 915, 1.25 + i * 0.05, '#1e0c0a', k));
+  grass(t, 910, 'rgba(40,18,14,0.6)');
+  caption(t, d, { kicker: 'Börte · IV — First empress', title: 'His first counsel', mn: 'Их хатан', year: '1182 – 1227',
+    body: 'Börte bore Jochi, Chagatai, Ögedei and Tolui, and several daughters. She advised Temüjin to part ways with Jamukha, and later warned him against the shaman Teb Tengri. Only her sons could inherit the empire.' });
+}});
+SC.push({ d: 8, f(t, d) { // Yesügen & Yesüi
+  sky([[0, '#1a1a3a'], [0.6, '#6a4a7a'], [0.85, '#e0a080'], [1, '#3a2030']]); stars(t, 0.2);
+  hills(800, 60, '#4a3050', 1, 6); hills(870, 40, '#2a1a2e', 1.6, 1);
+  ger(1500, 910, 1.3, '#1a0e1a', true, t);
+  person(1020, 920, 1.4, '#140a14', 'woman'); person(lerp(1240, 1130, ease(clamp((t - 2) / 3))), 920, 1.4, '#140a14', 'woman');
+  person(1300, 920, 1.5, '#140a14', 'man');
+  caption(t, d, { kicker: 'The Tatar sisters', title: 'Yesügen & Yesüi', mn: 'Есүгэн ба Есүй', year: '1202',
+    body: 'After the Tatars fell, Yesügen became his wife and told him her elder sister Yesüi was worthier. Yesügen gave up her own seat to her. In 1219 it was Yesüi who dared to ask him to name an heir.' });
+}});
+SC.push({ d: 8, f(t, d) { // Ibaqa
+  sky([[0, '#2a1a10'], [0.55, '#8a5a30'], [0.8, '#e8b870'], [1, '#3a2414']]);
+  hills(810, 50, '#6a4224', 1, 2); hills(880, 30, '#3a2414', 1.8, 4);
+  ger(1250, 910, 1.4, '#1e1008', true, t); ger(1550, 920, 1.0, '#1e1008', false);
+  person(lerp(1100, 1180, ease(clamp((t - 2) / 4))), 920, 1.4, '#150b06', 'woman');
+  person(950, 920, 1.5, '#150b06', 'man'); person(1400, 920, 1.5, '#150b06', 'man');
+  caption(t, d, { kicker: 'The Kereit princess', title: 'Ibaqa', mn: 'Ибаха', year: '1203',
+    body: 'A daughter of Jakha Gambu, married to the Khan when the Kereit were defeated. He later gave her to his general Jürchedei, saying it was no fault of hers, and let her keep her household and servants.' });
+}});
+SC.push({ d: 8, f(t, d) { // Khulan
+  sky([[0, '#0c1a2a'], [0.5, '#2a5a7a'], [0.85, '#c8d8e0'], [1, '#2a3a44']]);
+  hills(790, 70, '#3a5a6a', 1, 1); hills(860, 40, '#1e3240', 1.4, 5);
+  const p = clamp(t / 7.5);
+  horse(lerp(500, 1250, p), 940, 1.05, '#0a141c', t * 8, 'banner', 1, 1);
+  horse(lerp(330, 1080, p), 955, 1.0, '#0a141c', t * 8 + 1.3, true, 1, 1);
+  g.save(); g.translate(lerp(330, 1080, p), 955 - Math.sin(t * 8 + 1.3) * 4); g.fillStyle = '#0a141c'; g.fillRect(-10, -182, 30, 12); g.beginPath(); g.moveTo(-6, -182); g.lineTo(-10, -230); g.lineTo(12, -230); g.lineTo(10, -182); g.fill(); g.restore();
+  caption(t, d, { kicker: 'The Merkit bride', title: 'Khulan', mn: 'Хулан', year: '1204', align: 'left',
+    body: 'Her father Dayir Usun brought her to the Khan himself. Of all his wives, Khulan rode beside him on the campaign west to Khwarazm. Her son Kölgen was ranked with Börte’s own sons.' });
+}});
+SC.push({ d: 7, f(t, d) { // Gürbesü
+  sky([[0, '#16101e'], [0.6, '#3a2a40'], [1, '#120c16']]); stars(t, 0.5);
+  orb(1550, 300, 40, '#e8d8ff', 'rgba(200,180,255,0.25)');
+  hills(800, 50, '#2a1e30', 1, 3); hills(870, 30, '#16101a', 2, 1);
+  ger(1350, 920, 1.5, '#0c080e', true, t); person(1150, 925, 1.45, '#0a060c', 'woman');
+  caption(t, d, { kicker: 'The Naiman queen', title: 'Gürbesü', mn: 'Гүрбэсү', year: '1204',
+    body: 'The queen of Tayang Khan had scorned the Mongols as rough herders. When the Naiman fell, she became a wife of the man she had mocked.' });
+}});
+SC.push({ d: 9, f(t, d) { // Outro
+  sky([[0, '#0a0818'], [0.5, '#3a1a3a'], [0.78, '#d0703a'], [1, '#2a0e14']]); stars(t, 0.5 * (1 - t / d));
+  orb(W / 2, lerp(820, 720, t / d), 90, '#ffe2a8', 'rgba(255,180,100,0.35)');
+  hills(830, 60, '#3a1628', 1, 1); hills(900, 40, '#1c0a14', 1.5, 3);
+  person(W / 2 - 50, 930, 1.6, '#0c0408', 'man'); person(W / 2 + 50, 930, 1.6, '#0c0408', 'woman');
+  const a = clamp((t - 0.8) / 1.2) * clamp((d - t - 0.3) / 1.2); g.globalAlpha = a; g.textAlign = 'center'; g.shadowColor = 'rgba(0,0,0,.7)'; g.shadowBlur = 20;
+  g.font = `italic 50px ${SERIF}`; g.fillStyle = '#fff4dd';
+  g.fillText('Most of these marriages were alliances, or the spoils of war.', W / 2, 270);
+  g.fillText('Only for Börte did he go to war to bring her home.', W / 2, 340);
+  const b = clamp((t - 3.5) / 1.2) * clamp((d - t - 0.3) / 1.2); g.globalAlpha = b;
+  g.font = `600 26px ${SANS}`; g.fillStyle = '#e9b866'; g.fillText('SOURCE: THE SECRET HISTORY OF THE MONGOLS', W / 2, 430);
+  g.shadowBlur = 0; g.globalAlpha = 1;
+}});
+// pass align through caption (Khulan) — default left
+const starts = []; let acc = 0; for (const s of SC) { starts.push(acc); acc += s.d; }
+window.TOTAL = acc; window.STARTS = starts;
+window.renderAt = (T) => {
+  let i = starts.findLastIndex(s => s <= T); i = Math.max(0, i); const t = T - starts[i], d = SC[i].d;
+  g.save(); SC[i].f(t, d); g.restore(); vignette();
+  const fade = Math.min(clamp(t / 0.6), clamp((d - t) / 0.6)); if (fade < 1) { g.fillStyle = `rgba(0,0,0,${1 - fade})`; g.fillRect(0, 0, W, H); }
+};
+document.fonts.load(`bold 80px FreeSerif`).then(() => document.fonts.load(`400 30px Inter`)).then(() => { window.ready = true; });
+</script></body></html>
