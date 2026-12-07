@@ -1,0 +1,36 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0}body{width:1080px;height:1080px}</style></head><body>
+<svg id="s" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080" width="1080" height="1080"></svg>
+<script>
+const V = {
+  light: { bg: ['#ffffff', '#fff7ef'], ring: '#4db6ba', word: '#e8502a', horse: ['#6fd0cf', '#2f9ea3'], cut: '#ffffff', tag: '#2f9ea3', dot: '#f2c14e' },
+  teal:  { bg: ['#3fb3b4', '#1f7f86'], ring: '#ffffff', word: '#ffffff', horse: ['#ffb08a', '#e8502a'], cut: '#2a9399', tag: '#fff4e6', dot: '#f2c14e' },
+  dark:  { bg: ['#1f2a36', '#0f151c'], ring: '#4db6ba', word: '#ff6a3d', horse: ['#7fe0dd', '#36aeb2'], cut: '#18212b', tag: '#7fd4d3', dot: '#f2c14e' },
+};
+const v = V[location.search.slice(1) || 'light'];
+const horse = (c) => `
+ <path d="M 0 300 C 8 190 48 105 108 52 L 114 -6 L 140 38 C 176 58 212 106 240 168 C 252 194 246 218 220 221 C 203 222 190 214 180 205 C 166 196 156 184 148 172 C 146 218 166 266 194 300 Z" fill="url(#hg)"/>
+ <g fill="none" stroke="${c}" stroke-width="13" stroke-linecap="butt">
+  <path d="M 102 78 C 70 135 50 215 46 300"/><path d="M 132 100 C 100 155 86 225 86 300"/><path d="M 156 126 C 132 175 124 240 128 300"/>
+ </g>
+ <ellipse cx="182" cy="106" rx="11" ry="8" transform="rotate(35 182 106)" fill="${c}"/><circle cx="228" cy="196" r="6" fill="${c}"/>`;
+document.getElementById('s').innerHTML = `
+<defs>
+ <radialGradient id="bg" cx="50%" cy="38%" r="70%"><stop offset="0" stop-color="${v.bg[0]}"/><stop offset="1" stop-color="${v.bg[1]}"/></radialGradient>
+ <linearGradient id="hg" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="${v.horse[0]}"/><stop offset="1" stop-color="${v.horse[1]}"/></linearGradient>
+</defs>
+<rect width="1080" height="1080" fill="url(#bg)"/>
+<circle cx="540" cy="540" r="505" fill="none" stroke="${v.ring}" stroke-width="10" opacity="0.9"/>
+<circle cx="540" cy="540" r="482" fill="none" stroke="${v.ring}" stroke-width="3" stroke-dasharray="2 14" stroke-linecap="round" opacity="0.7"/>
+<g id="word" font-family="Inter" font-weight="900" font-size="250" fill="${v.word}" letter-spacing="-6">
+ <text id="t1" y="585">AIR</text><g id="h" transform="translate(0 0)">${horse(v.cut)}</g><text id="t2" y="585">G</text>
+</g>
+<text x="540" y="710" text-anchor="middle" font-family="Inter" font-weight="800" font-size="76" fill="${v.tag}" letter-spacing="1">Эрүүлээр согт</text>
+<g fill="${v.dot}"><circle cx="210" cy="686" r="8"/><circle cx="870" cy="686" r="8"/></g>`;
+document.fonts.load('900 300px Inter').then(() => document.fonts.load('800 76px Inter')).then(() => {
+  const t1 = document.getElementById('t1'), t2 = document.getElementById('t2'), h = document.getElementById('h');
+  const w1 = t1.getBBox().width, w2 = t2.getBBox().width, hs = 182 / 300, hw = 256 * hs, gap = 10;
+  const total = w1 + gap + hw + gap + w2, x0 = 540 - total / 2;
+  t1.setAttribute('x', x0); h.setAttribute('transform', `translate(${x0 + w1 + gap} ${585 - 182}) scale(${hs})`); t2.setAttribute('x', x0 + w1 + gap * 2 + hw);
+  window.ready = true;
+});
+</script></body></html>

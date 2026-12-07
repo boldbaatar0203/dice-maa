@@ -13,3 +13,17 @@ node_modules/
 */out/meta.json
 */out/build.log
 */audio/filter*.txt
+airag-brand/src/
+airag-brand/work/
+*/out/contact.*
+*/out/vcheck.*
+*/out/v1.*
+*/out/v2.*
+*/out/v3_*
+*/out/still_*
+*/out/zoom.png
+airag-logo/original_screenshot.png
+logo/sketch.jpg
+__pycache__/
+airag-logo/zoom.png
+*.mp4.json

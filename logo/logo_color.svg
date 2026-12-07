@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="120 150 760 760" width="1024" height="1024">
+<defs>
+<linearGradient id="red" x1="0" x2="1"><stop offset="0" stop-color="#7a0a1e"/><stop offset=".35" stop-color="#c8193a"/><stop offset=".7" stop-color="#a5102c"/><stop offset="1" stop-color="#6a0818"/></linearGradient>
+<linearGradient id="val" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d42345"/><stop offset="1" stop-color="#8a0c22"/></linearGradient>
+<clipPath id="cl"><path d="M178 432 L452 432 C440 530 340 575 300 650 C330 712 420 760 452 832 L412 806 L382 846 L344 804 L306 846 L268 806 L230 846 L196 810 L178 830 Z"/></clipPath><clipPath id="cr"><path d="M 822.0 432 L 548.0 432 C 560.0 530 660.0 575 700.0 650 C 670.0 712 580.0 760 548.0 832 L 588.0 806 L 618.0 846 L 656.0 804 L 694.0 846 L 732.0 806 L 770.0 846 L 804.0 810 L 822.0 830 Z"/></clipPath>
+</defs>
+
+<g stroke="#1b0f12" stroke-width="11" stroke-linejoin="round" stroke-linecap="round">
+<path d="M178 432 L452 432 C440 530 340 575 300 650 C330 712 420 760 452 832 L412 806 L382 846 L344 804 L306 846 L268 806 L230 846 L196 810 L178 830 Z" fill="url(#red)"/><path d="M 822.0 432 L 548.0 432 C 560.0 530 660.0 575 700.0 650 C 670.0 712 580.0 760 548.0 832 L 588.0 806 L 618.0 846 L 656.0 804 L 694.0 846 L 732.0 806 L 770.0 846 L 804.0 810 L 822.0 830 Z" fill="url(#red)"/>
+<g clip-path="url(#cl)" fill="none" stroke="rgba(0,0,0,0.28)" stroke-width="6"><path d="M250 440 C255 560 240 700 232 850"/><path d="M330 440 C330 520 300 580 270 650"/><path d="M400 440 C390 500 350 560 320 630"/><path d="M312 690 C330 740 350 790 360 850"/></g>
+<g clip-path="url(#cr)" fill="none" stroke="rgba(0,0,0,0.28)" stroke-width="6"><path d="M750 440 C745 560 760 700 768 850"/><path d="M670 440 C670 520 700 580 730 650"/><path d="M600 440 C610 500 650 560 680 630"/><path d="M688 690 C670 740 650 790 640 850"/></g>
+<path d="M170 420 C168 285 330 228 500 228 C670 228 832 285 830 420 Q 775.0 478 720 420 Q 665.0 478 610 420 Q 555.0 478 500 420 Q 445.0 478 390 420 Q 335.0 478 280 420 Q 225.0 478 170 420 Z" fill="url(#val)"/>
+<path d="M830 400 Q 775.0 458 720 400 Q 665.0 458 610 400 Q 555.0 458 500 400 Q 445.0 458 390 400 Q 335.0 458 280 400 Q 225.0 458 170 400 " fill="none" stroke="#f2c14e" stroke-width="7"/>
+<!-- tragedy mask -->
+<g transform="translate(368 530) rotate(12)"><path d="M-48 -58 C-20 -48 20 -48 48 -58 C56 0 40 50 0 64 C-40 50 -56 0 -48 -58 Z" fill="#f6e7c8"/>
+<path d="M-30 -16 Q-18 -28 -8 -14 M8 -14 Q18 -28 30 -16" fill="none" stroke-width="7"/><path d="M-20 38 Q0 12 20 38" fill="none" stroke-width="7"/></g>
+<!-- comedy mask -->
+<g transform="translate(252 712) rotate(-12)"><path d="M-50 -60 C-20 -50 20 -50 50 -60 C58 0 42 52 0 66 C-42 52 -58 0 -50 -60 Z" fill="#f6e7c8"/>
+<path d="M-32 -12 Q-20 -30 -8 -12 M8 -12 Q20 -30 32 -12" fill="none" stroke-width="7"/><path d="M-26 16 Q0 52 26 16 Z" fill="#1b0f12" stroke-width="5"/></g>
+<!-- lips -->
+<g transform="translate(500 700)"><path d="M-78 0 C-50 -18 -30 -34 -14 -28 Q0 -22 0 -16 Q0 -22 14 -28 C30 -34 50 -18 78 0 C50 30 25 44 0 44 C-25 44 -50 30 -78 0 Z" fill="#e0304a"/><path d="M-78 0 Q0 10 78 0" fill="none" stroke-width="7"/></g>
+</g></svg>
