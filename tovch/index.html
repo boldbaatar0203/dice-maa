@@ -780,7 +780,7 @@
       const vh = window.innerHeight;
       if (y < vh * 1.2) {
         const p = Math.min(y / vh, 1);
-        heroInner.style.transform = 'translate3d(0,' + (y * 0.28) + 'px,0) scale(' + (1 - p * 0.08) + ')';
+        heroInner.style.transform = 'scale(' + (1 - p * 0.08) + ')';
         heroInner.style.opacity = String(1 - p * 1.1);
       }
       parallaxEls.forEach(el => { el.style.translate = '0 ' + (y * parseFloat(el.dataset.speed)) + 'px'; });
