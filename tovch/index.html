@@ -599,18 +599,20 @@
     </defs>
     <g class="lift">
       <!-- barbell -->
-      <path d="M20 100H380" stroke-width="7"/>
-      <path d="M38 52v96M62 66v68M362 52v96M338 66v68" stroke-width="12"/>
+      <path d="M26 100H374" stroke-width="6"/>
+      <path d="M44 58v84M68 70v60M356 58v84M332 70v60" stroke-width="11"/>
       <!-- arms -->
-      <path d="M150 250L108 176L100 104M250 250L292 176L300 104" stroke-width="16"/>
-      <!-- head -->
-      <circle cx="200" cy="186" r="32" stroke-width="7"/>
-      <!-- torso -->
-      <path d="M150 250H250L236 408H164Z" stroke-width="8"/>
-      <path d="M182 258V400M218 258V400" stroke-width="3" opacity=".6"/>
+      <path d="M166 254L130 180L118 104M234 254L270 180L282 104" stroke-width="12"/>
+      <!-- head + ponytail -->
+      <circle cx="200" cy="190" r="28" stroke-width="6"/>
+      <path d="M222 172C268 166 276 216 250 250C244 262 250 276 244 288" stroke-width="7"/>
+      <path d="M200 218v22" stroke-width="8"/>
+      <!-- torso: shoulders, waist, hips -->
+      <path d="M165 252C168 290 181 306 179 330C177 362 158 382 156 414H244C242 382 223 362 221 330C219 306 232 290 235 252Z" stroke-width="7"/>
+      <path d="M174 296C190 308 210 308 226 296" stroke-width="3" opacity=".6"/>
       <!-- legs -->
-      <path d="M180 408L168 500L162 592M220 408L232 500L238 592" stroke-width="18"/>
-      <path d="M140 598H184M216 598H260" stroke-width="10"/>
+      <path d="M178 414C176 460 174 520 166 590M222 414C224 460 226 520 234 590" stroke-width="15"/>
+      <path d="M142 598H186M214 598H258" stroke-width="9"/>
     </g>
     <path d="M60 612H340" stroke-width="3" opacity=".5"/>
   </svg>
@@ -897,7 +899,7 @@
     (function loop() { gx += (tx - gx) * 0.12; gy += (ty - gy) * 0.12; glow.style.transform = 'translate3d(' + gx + 'px,' + gy + 'px,0)'; requestAnimationFrame(loop); })();
   }
 
-  /* ── Big background athlete: slow parallax with scroll ── */
+  /* ── Big background athlete (female): slow parallax with scroll ── */
   const athlete = $('#athlete');
   if (athlete && !reduce) {
     let ay = 0, ty2 = 0;
