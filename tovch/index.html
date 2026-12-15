@@ -109,7 +109,7 @@
     min-height: 100svh;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
     text-align: center;
-    padding: 90px 32px 110px;
+    padding: 90px 32px 150px;
     overflow: hidden;
     perspective: 1200px;
   }
@@ -766,6 +766,7 @@
   /* ── Scroll: progress, sticky, hero parallax ── */
   const progress = $('#progress');
   const sticky = $('#stickyCta');
+  const hint = $('.scroll-hint');
   const heroInner = $('#heroInner');
   const parallaxEls = $$('[data-speed]');
   let ticking = false;
@@ -774,6 +775,7 @@
     const max = document.documentElement.scrollHeight - window.innerHeight;
     progress.style.transform = 'scaleX(' + (max > 0 ? y / max : 0) + ')';
     if (sticky) sticky.classList.toggle('visible', y > window.innerHeight * 0.6);
+    if (hint) hint.style.opacity = String(Math.max(0, 1 - y / 120));
     if (!reduce) {
       const vh = window.innerHeight;
       if (y < vh * 1.2) {
