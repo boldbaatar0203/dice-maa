@@ -527,19 +527,19 @@
   .payment-row .val { font-weight: 600; color: #FFFFFF; text-align: right; letter-spacing: .5px; }
 
   /* ── FINAL CTA ── */
-  .final-cta { position: relative; z-index: 2; overflow: hidden; margin-top: 40px; }
+  .final-cta { position: relative; z-index: 2; margin-top: 0; }
   .final-cta::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
   .final-cta::after {
     content: ''; position: absolute; width: 900px; height: 900px; max-width: 150vw; left: 50%; top: 50%; transform: translate(-50%,-50%);
     background: radial-gradient(circle, rgba(201,168,76,0.14), transparent 60%); animation: glowPulse 7s infinite; pointer-events: none;
   }
-  .final-cta-inner { max-width: 760px; margin: 0 auto; padding: 150px 32px; text-align: center; position: relative; z-index: 1; }
+  .final-cta-inner { max-width: 760px; margin: 0 auto; padding: 44px 32px 90px; text-align: center; position: relative; z-index: 1; }
   .final-cta h2 {
     font-family: 'Cormorant Garamond', serif; font-size: clamp(42px, 10vw, 104px); font-weight: 300; letter-spacing: 4px; margin-bottom: 24px; line-height: 1.05;
     background: var(--gold-grad); background-size: 220% 100%; animation: sheen 6s linear infinite;
     -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
   }
-  .final-cta p { font-size: 15px; color: rgba(255,255,255,0.55); margin-bottom: 52px; line-height: 1.9; }
+  .final-cta p { font-size: 15px; color: rgba(255,255,255,0.55); margin-bottom: 36px; line-height: 1.9; }
 
   .btn-gold {
     display: inline-block; background: var(--gold-grad); background-size: 220% 100%; color: #000;
@@ -729,16 +729,15 @@
     <div class="payment-row"><span class="label">Дансны нэр</span><span class="val">Болдбаатар (Түмэнжаргал)</span></div>
     <div class="payment-row"><span class="label">Гүйлгээний утга</span><span class="val">Овог, нэр</span></div>
   </div>
-</section>
-
 <div class="final-cta">
   <div class="final-cta-inner">
-    <h2 class="reveal from-bottom">Өнөөдрөөс эхэлье</h2>
     <p class="reveal from-bottom">Төлбөр шилжүүлсэн баримтаа манай чат руу илгээгээрэй.<br>Бид тантай шуурхай холбогдох болно.</p>
     <a href="https://instagram.com/tovch_trainer" target="_blank" class="btn-gold magnetic reveal from-bottom">Чат руу баримт илгээх</a>
     <a href="https://instagram.com/tovch_results" target="_blank" class="insta-link reveal from-bottom">@tovch_results — үр дүнг үзэх</a>
   </div>
 </div>
+</section>
+
 </main>
 
 <footer>© 2025 ТОВЧ Coaching &nbsp;·&nbsp; @tovch_trainer</footer>
