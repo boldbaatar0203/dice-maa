@@ -399,6 +399,27 @@
   .pkg-tag { font-size: 10px; color: rgba(255,255,255,0.35); margin-top: 10px; letter-spacing: 2px; }
   .pkg.featured .pkg-tag { color: var(--gold); opacity: .85; }
 
+
+  /* ── VIP FEATURES LIST ── */
+  .vip-features { margin-top: 44px; padding: 36px 36px 30px; max-width: 640px; border-color: rgba(201,168,76,0.28); }
+  .vip-features ul { list-style: none; display: grid; gap: 4px; }
+  .vip-features li {
+    display: flex; align-items: center; gap: 18px; padding: 15px 0; font-size: 16px; color: rgba(255,255,255,0.92);
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+  }
+  .vip-features li:last-child { border-bottom: none; }
+  .chk {
+    flex: none; width: 24px; height: 24px; border-radius: 50%; position: relative;
+    background: rgba(201,168,76,0.12); border: 1px solid rgba(201,168,76,0.55);
+    box-shadow: 0 0 16px rgba(201,168,76,0.25);
+  }
+  .chk::after {
+    content: ''; position: absolute; left: 8px; top: 4px; width: 6px; height: 11px;
+    border: solid var(--gold-light); border-width: 0 2px 2px 0; transform: rotate(45deg);
+  }
+  .vip-features-note { margin-top: 18px; padding-top: 18px; border-top: 1px dashed rgba(201,168,76,0.3); font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 19px; color: var(--gold-light); line-height: 1.6; }
+  @media (max-width: 820px) { .vip-features { padding: 26px 22px 24px; } .vip-features li { font-size: 15px; gap: 14px; } }
+
   /* ── VIDEO ── */
   .video-frame {
     width: 100%; max-width: 360px; aspect-ratio: 9/16; position: relative; overflow: hidden;
@@ -633,6 +654,16 @@
       <div class="pkg tilt"><div class="shine"></div><div class="pkg-months">1 сар</div><div class="pkg-price count">279,000₮</div><div class="pkg-tag">beginner</div></div>
       <div class="pkg tilt"><div class="shine"></div><div class="pkg-months">2 сар</div><div class="pkg-price count">329,000₮</div><div class="pkg-tag">standard</div></div>
       <div class="pkg featured tilt"><div class="shine"></div><div class="pkg-badge">Most chosen</div><div class="pkg-months">3 сар</div><div class="pkg-price count">399,000₮</div><div class="pkg-tag">most chosen</div></div>
+    </div>
+    <div class="vip-features glass reveal from-bottom">
+      <ul>
+        <li><span class="chk"></span>Багштайгаа ганцаарчилж холбогдох</li>
+        <li><span class="chk"></span>Яг өөртөө тохисон хооллолтоо гаргуулах</li>
+        <li><span class="chk"></span>Бэлтгэлийн систем гаргуулах</li>
+        <li><span class="chk"></span>Хичээлтэй группд оруулах</li>
+        <li><span class="chk"></span>Процессийг хянаж чиглүүлж явах</li>
+      </ul>
+      <p class="vip-features-note">гэсэн эдгээр зүйлс бүгд энэ сургалтанд багтсан болно.</p>
     </div>
   </div>
 </div>
