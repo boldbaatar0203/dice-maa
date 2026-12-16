@@ -634,38 +634,25 @@
           </linearGradient>
         </defs>
         <path d="M20 192H540" stroke="rgba(201,168,76,.3)" stroke-width="1.5" stroke-dasharray="3 7" stroke-linecap="round"/>
-        <!-- 1: sitting with mug -->
-        <g class="jf f1" fill="url(#jg)">
-          <path d="M44 192V112Q44 96 60 96H76Q92 96 92 112V152H152V192Z" opacity=".5"/>
-          <circle cx="98" cy="72" r="14"/>
-          <path d="M108 64q22-4 16 20q-6-12-16-9z"/>
-          <path d="M86 90Q66 110 80 148H122Q134 124 122 98Q106 86 86 90Z"/>
-          <path d="M78 148H170Q180 148 180 158Q180 166 170 166H78Z"/>
-          <path d="M168 150H182V192H166Z"/>
-          <path d="M104 112L128 104" stroke="url(#jg)" stroke-width="8" stroke-linecap="round" fill="none"/>
-          <rect x="126" y="92" width="14" height="14" rx="3"/>
+        <!-- person looking into mirror -->
+        <g class="jf f1" fill="url(#jg)" style="--o:.55">
+          <g transform="translate(-60 0)">
+            <circle cx="222" cy="46" r="15"/>
+            <path d="M234 38q24-4 18 24q-6-16-18-12z"/>
+            <path d="M198 64C170 98 168 138 194 156L198 192H220L222 168H230L232 192H252L256 156C282 138 280 98 246 64Z"/>
+          </g>
         </g>
-        <!-- 2: heavy standing -->
-        <g class="jf f2" fill="url(#jg)">
-          <circle cx="222" cy="46" r="15"/>
-          <path d="M234 38q24-4 18 24q-6-16-18-12z"/>
-          <path d="M198 64C170 98 168 138 194 156L198 192H220L222 168H230L232 192H252L256 156C282 138 280 98 246 64Z"/>
-        </g>
-        <!-- 3: medium standing -->
-        <g class="jf f3" fill="url(#jg)">
-          <circle cx="340" cy="46" r="15"/>
-          <path d="M352 38q24-4 18 24q-6-16-18-12z"/>
-          <path d="M318 64C306 98 308 128 322 148L324 192H340L342 164H344L346 192H362L364 148C378 128 378 98 366 64Z"/>
-        </g>
-        <!-- 4: running -->
-        <g class="jf f4" stroke="url(#jg)" fill="none" stroke-linecap="round" stroke-linejoin="round">
-          <g class="runner">
+        <g class="jf f3" style="--o:1">
+          <rect x="262" y="8" width="150" height="186" rx="75" fill="rgba(201,168,76,.07)" stroke="url(#jg)" stroke-width="4"/>
+          <path d="M290 150L330 40M312 170L372 56" stroke="rgba(255,243,201,.28)" stroke-width="7" stroke-linecap="round"/>
+          <g transform="translate(-81 8) scale(.9)"><g class="runner" stroke="url(#jg)" fill="none" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="462" cy="46" r="14" fill="url(#jg)" stroke="none"/>
             <path d="M474 38q22-2 16 20q-6-12-16-10z" fill="url(#jg)" stroke="none"/>
             <path d="M458 66L452 112" stroke-width="22"/>
             <path d="M450 72L430 96L448 106M466 72L488 82L506 66" stroke-width="10"/>
             <path d="M452 112L428 150L402 160M456 112L488 140L482 186" stroke-width="12"/>
-          </g>
+          </g></g>
+          <path d="M392 22l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#fff3c9"/>
         </g>
       </svg>
     </div>
