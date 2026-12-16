@@ -179,9 +179,9 @@
 
   .hero-divider {
     width: 1px; height: 0; background: linear-gradient(var(--gold), transparent);
-    margin: 30px auto; animation: growLine 1.2s .9s var(--ease) forwards;
+    margin: 18px auto 14px; animation: growLine 1.2s .9s var(--ease) forwards;
   }
-  @keyframes growLine { to { height: 56px; } }
+  @keyframes growLine { to { height: 30px; } }
 
   .hero-tagline {
     font-size: 12px; font-weight: 400; letter-spacing: 3px; text-transform: uppercase;
@@ -191,7 +191,7 @@
   .hero-tagline span { margin: 0 12px; color: var(--gold); opacity: .8; }
 
   .hero-pain {
-    margin-top: 40px; max-width: 640px;
+    margin-top: 22px; max-width: 640px;
     font-family: 'Cormorant Garamond', serif;
     font-size: clamp(22px, 3.2vw, 30px); font-weight: 400; font-style: italic;
     color: rgba(255,255,255,0.92); line-height: 1.6;
@@ -259,7 +259,7 @@
 
 
   /* ── HERO JOURNEY ILLUSTRATION ── */
-  .hero-journey { width: min(170px, 46vw); margin: -30px auto 0; position: relative; z-index: 2; }
+  .hero-journey { width: min(170px, 46vw); margin: 0 auto; position: relative; z-index: 2; }
   .hero-journey svg { filter: drop-shadow(0 6px 22px rgba(201,168,76,.15)); }
   .gb { transform-box: fill-box; transform-origin: 50% 100%; transform: scaleY(0); animation: gbUp .9s var(--ease) forwards; }
   @keyframes gbUp { to { transform: scaleY(1); } }
