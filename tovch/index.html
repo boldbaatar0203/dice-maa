@@ -34,14 +34,15 @@
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; overflow-x: hidden; max-width: 100%; }
 
   body {
     background: var(--ink);
     color: #FFFFFF;
     font-family: 'Outfit', sans-serif;
     -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
+    overflow-x: hidden; overflow-x: clip;
+    max-width: 100%;
     position: relative;
   }
   ::selection { background: var(--gold); color: #000; }
@@ -612,7 +613,7 @@
 <div class="cursor-glow" id="cursorGlow"></div>
 <div class="grain"></div>
 
-<section class="hero" id="top" style="max-width:none;margin:0;">
+<section class="hero" id="top" style="max-width:none;margin:0;overflow:hidden;overflow:clip;">
   <div class="hero-glow"></div>
   <div class="orbit o2"></div>
   <div class="orbit o3"></div>
